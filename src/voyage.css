@@ -1,0 +1,341 @@
+:root {
+  --voyage-page:#edf5f8;
+  --voyage-surface:#fff;
+  --voyage-ink:#163841;
+  --voyage-muted:#47646e;
+  --voyage-line:#d3e3e9;
+  --voyage-soft:#deeff3;
+  --voyage-action:#0d5c66;
+}
+
+:root .island-page.voyage-home,
+:root .island-page.voyage-wordbook,
+:root .island-page.voyage-profile {
+  padding-inline:22px;
+  padding-top:max(18px, env(safe-area-inset-top));
+  background:var(--voyage-page);
+  color:var(--voyage-ink);
+}
+
+.voyage-home :is(button, a, select):focus-visible,
+.voyage-wordbook :is(button, a, input):focus-visible,
+.voyage-profile select:focus-visible {
+  outline:3px solid var(--voyage-action);
+  outline-offset:3px;
+}
+
+.voyage-header, .voyage-brand, .voyage-text-button {
+  display:flex;
+  align-items:center;
+  gap:9px;
+}
+
+.voyage-header {
+  justify-content:space-between;
+  min-height:48px;
+  margin-bottom:15px;
+}
+
+.voyage-brand { font-size:20px; font-weight:750; }
+.voyage-brand-icon {
+  display:grid;
+  place-items:center;
+  width:34px;
+  height:34px;
+  border-radius:11px;
+  background:var(--voyage-soft);
+  color:var(--voyage-action);
+}
+
+.voyage-text-button {
+  justify-content:center;
+  min-width:48px;
+  min-height:48px;
+  padding:0 4px;
+  border:0;
+  border-radius:12px;
+  background:transparent;
+  color:var(--voyage-action);
+  font-size:15px;
+  font-weight:650;
+}
+
+.voyage-route {
+  position:relative;
+  isolation:isolate;
+  display:flex;
+  align-items:flex-end;
+  min-height:152px;
+  overflow:hidden;
+  padding:0 14px 14px;
+  border:1px solid #c3e1e9;
+  border-radius:22px;
+  background:linear-gradient(150deg,#d8edf2,#c7e9f0);
+}
+
+.voyage-route::before,
+.voyage-route::after {
+  content:'';
+  position:absolute;
+  z-index:-1;
+  width:155px;
+  height:110px;
+  border:8px solid #eff3db;
+  border-radius:42% 58% 46% 54%;
+  background:#e4ecd0;
+  box-shadow:0 0 0 7px #b6dde5;
+  pointer-events:none;
+}
+
+.voyage-route::before { left:-43px; top:-20px; transform:rotate(-13deg); }
+.voyage-route::after { right:-50px; top:-51px; transform:rotate(16deg); }
+
+.voyage-stations {
+  position:relative;
+  isolation:isolate;
+  display:grid;
+  align-items:end;
+  width:100%;
+  gap:8px;
+}
+
+.voyage-stations:has(.voyage-station:nth-child(2))::before {
+  content:'';
+  position:absolute;
+  inset:auto 14% 43px;
+  z-index:-1;
+  height:23px;
+  border-bottom:2px dashed #5e9ba8;
+  border-radius:0 0 50% 50%;
+}
+
+.voyage-station {
+  display:grid;
+  justify-items:center;
+  align-content:center;
+  gap:6px;
+  min-width:0;
+  min-height:68px;
+  padding:3px;
+  border:0;
+  border-radius:12px;
+  background:transparent;
+  color:var(--voyage-ink);
+}
+
+.voyage-station:nth-child(2) { margin-bottom:10px; }
+.voyage-station-number {
+  display:grid;
+  place-items:center;
+  width:46px;
+  height:46px;
+  border-radius:50%;
+  background:var(--voyage-surface);
+  box-shadow:0 3px 0 #2d778733;
+  font-size:19px;
+  font-weight:750;
+  font-variant-numeric:tabular-nums;
+}
+
+.voyage-station[aria-pressed="true"] .voyage-station-number {
+  background:var(--voyage-action);
+  color:white;
+  box-shadow:0 0 0 4px var(--voyage-surface);
+}
+
+.voyage-station:disabled { opacity:.58; cursor:default; }
+.voyage-station-label { font-size:13px; line-height:1.3; font-weight:650; overflow-wrap:anywhere; }
+.voyage-route-list { min-height:134px; }
+.voyage-picker { display:grid; width:100%; gap:7px; font-size:14px; font-weight:650; }
+.voyage-picker select, .voyage-select {
+  min-height:48px;
+  padding:0 10px;
+  border:1px solid var(--voyage-line);
+  border-radius:12px;
+  background:var(--voyage-surface);
+  color:var(--voyage-ink);
+  font:inherit;
+}
+.voyage-picker select { width:100%; }
+
+.voyage-learning {
+  display:grid;
+  gap:9px;
+  margin:14px 0;
+  padding:18px;
+  border:1px solid var(--voyage-line);
+  border-radius:22px;
+  background:var(--voyage-surface);
+}
+
+.voyage-unit-label { color:var(--voyage-muted); font-size:14px; font-weight:650; }
+:root .voyage-learning h1 {
+  margin:0;
+  color:var(--voyage-ink);
+  font-size:clamp(28px,8.5vw,36px);
+  font-weight:750;
+  line-height:1.12;
+  letter-spacing:-.025em;
+  text-wrap:balance;
+  -webkit-text-stroke:0;
+  text-shadow:none;
+  overflow-wrap:anywhere;
+}
+
+:root .voyage-learning .voyage-start {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:10px;
+  min-height:53px;
+  margin:6px 0 0;
+  padding:10px 12px;
+  border-radius:15px;
+  background:var(--voyage-action);
+  color:white;
+  box-shadow:none;
+  font-size:17px;
+  font-weight:700;
+}
+
+:root .voyage-learning .voyage-start:disabled { background:var(--voyage-soft); color:var(--voyage-muted); }
+.voyage-empty { margin:0; color:var(--voyage-muted); font-size:14px; }
+.voyage-learning .learning-rest { margin:3px 0 0; }
+
+.voyage-shortcuts { display:grid; grid-auto-columns:minmax(0,1fr); grid-auto-flow:column; gap:9px; }
+.voyage-shortcuts :is(a, button) {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+  min-height:63px;
+  padding:6px 3px;
+  border:1px solid var(--voyage-line);
+  border-radius:15px;
+  background:var(--voyage-surface);
+  color:var(--voyage-action);
+  font-size:14px;
+  font-weight:650;
+  text-decoration:none;
+}
+.voyage-shortcuts button:disabled { opacity:.58; cursor:default; }
+
+:root .island-page .island-bottom-nav {
+  border-top-color:var(--voyage-line);
+  background:var(--voyage-surface);
+  box-shadow:none;
+}
+:root .island-page .island-bottom-nav a { justify-content:center; min-height:54px; color:var(--voyage-muted); }
+:root .island-page .island-bottom-nav a[aria-current="page"] { background:var(--voyage-soft); color:var(--voyage-action); }
+
+.dialog.voyage-dialog {
+  inset:0;
+  width:min(calc(100% - 28px), 385px);
+  max-height:min(85dvh, 660px);
+  margin:auto;
+  padding:16px;
+  overscroll-behavior:contain;
+  border:1px solid var(--voyage-line);
+  background:var(--voyage-surface);
+  box-shadow:0 18px 45px #16384133;
+  color:var(--voyage-ink);
+  text-align:left;
+}
+.voyage-dialog::backdrop { background:#16384170; }
+.voyage-dialog-header { display:flex; align-items:center; justify-content:space-between; margin:0 0 10px; }
+.voyage-dialog-header h2 { margin:0; font-size:22px; font-weight:750; }
+.voyage-dialog > .voyage-select { width:100%; font-size:16px; }
+.voyage-dialogue-actions { display:flex; align-items:flex-start; gap:8px; margin:8px 0; }
+.voyage-dialogue-actions details { flex:1; color:var(--voyage-muted); font-size:13px; }
+.voyage-dialogue-actions summary { min-height:48px; padding:13px 0; cursor:pointer; }
+.voyage-dialogue-actions p { margin:0 0 7px; }
+.voyage-dialogue-actions button { width:auto; flex:none; min-height:48px; font-size:14px; }
+.voyage-dialogue-lines { display:grid; gap:0; margin:0; padding:0; list-style:none; }
+.voyage-dialogue-lines > li {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:11px 0;
+  border-top:1px solid var(--voyage-line);
+}
+.voyage-dialogue-copy { min-width:0; overflow-wrap:anywhere; }
+.voyage-dialogue-copy small { color:var(--voyage-muted); font-size:13px; }
+.voyage-dialogue-copy p { margin:1px 0; font-size:17px; font-weight:700; line-height:1.3; }
+.voyage-dialogue-audio { display:flex; flex:none; gap:5px; }
+.voyage-dialogue-audio .lesson-audio-button {
+  width:48px;
+  min-height:48px;
+  padding:0;
+  background:var(--voyage-page);
+  border-color:var(--voyage-line);
+  color:var(--voyage-action);
+}
+.voyage-dialogue-audio .lesson-audio-button span { display:none; }
+
+.voyage-wordbook .island-section-header, .voyage-profile .island-section-header { margin-bottom:9px; }
+.voyage-wordbook-unit { margin:0 0 9px; color:var(--voyage-muted); font-size:14px; }
+.voyage-wordbook .wordbook-search {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  min-height:48px;
+  margin:10px 0;
+  padding:0 12px;
+  border:1px solid var(--voyage-line);
+  border-radius:14px;
+  background:var(--voyage-surface);
+  color:var(--voyage-muted);
+}
+.voyage-wordbook .wordbook-search input { flex:1; min-width:0; min-height:46px; border:0; background:transparent; font:inherit; }
+.voyage-wordbook .island-wordbook-filters button { min-height:48px; }
+:root .voyage-wordbook .island-wordbook-filters button.active { background:var(--voyage-soft); border-color:var(--voyage-line); color:var(--voyage-action); }
+:root .voyage-wordbook .island-wordbook-list { gap:0; }
+:root .voyage-wordbook .island-wordbook-item {
+  min-height:74px;
+  padding:11px 1px;
+  border:0;
+  border-bottom:1px solid var(--voyage-line);
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+}
+.voyage-wordbook .island-wordbook-copy strong { overflow-wrap:anywhere; }
+:root .voyage-wordbook .island-wordbook-speak {
+  width:48px;
+  height:48px;
+  border-color:var(--voyage-line);
+  background:var(--voyage-soft);
+  color:var(--voyage-action);
+}
+.voyage-wordbook .wordbook-review-button { background:var(--voyage-action); }
+.voyage-wordbook .island-empty { padding:22px 0; }
+
+.voyage-profile-section, .voyage-profile .island-settings {
+  padding:15px 16px;
+  margin:0 0 12px;
+  border:1px solid var(--voyage-line);
+  border-radius:20px;
+  background:var(--voyage-surface);
+}
+.voyage-profile-section h2, .voyage-profile .island-settings-title h2 { margin:0; font-size:18px; font-weight:750; }
+.voyage-learning-stats { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px 12px; margin:10px 0 0; }
+.voyage-learning-stats dd { margin:3px 0 0; font-weight:700; }
+.voyage-learning-stats dt, .voyage-reward-info p { margin:0; color:var(--voyage-muted); font-size:13px; }
+.voyage-rewards { display:flex; align-items:center; gap:12px; }
+.voyage-pet-art { display:grid; place-items:center; width:70px; height:70px; flex:none; }
+.voyage-pet-art svg { max-width:100%; max-height:100%; }
+.voyage-reward-info { min-width:0; }
+.voyage-currency { display:flex; flex-wrap:wrap; gap:5px 12px; margin-top:7px; }
+.voyage-currency span { display:flex; align-items:center; gap:3px; font-size:13px; font-weight:650; }
+.voyage-currency svg { color:#92672a; }
+.voyage-profile .island-setting-row { gap:8px; }
+.voyage-profile .voyage-select { min-height:44px; font-size:14px; }
+.voyage-profile .island-setting-row input:checked + i { background:var(--voyage-action); }
+
+@media (max-width:360px) {
+  :root .island-page.voyage-home, :root .island-page.voyage-wordbook, :root .island-page.voyage-profile { padding-inline:15px; }
+  .voyage-route { min-height:135px; }
+  .voyage-dialogue-lines > li { gap:6px; }
+}

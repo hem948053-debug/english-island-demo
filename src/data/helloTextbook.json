@@ -1,0 +1,23 @@
+{
+  "course": { "title": "三年级上册英语（Hello 示例）", "description": "原创练习示例，用于家庭测试；请以学校实际教材为准。" },
+  "units": [{
+    "title": "Unit 1 Hello", "theme": "custom", "learningObjectives": ["听懂简单问候", "认识人物与自我介绍", "使用简单介绍句"],
+    "words": [
+      { "english": "hello", "chinese": "你好", "wordType": "other", "phonetic": "/həˈləʊ/", "example": "Hello, my friend.", "exampleChinese": "你好，我的朋友。" },
+      { "english": "hi", "chinese": "嗨", "wordType": "other", "phonetic": "/haɪ/", "example": "Hi, my friend.", "exampleChinese": "嗨，我的朋友。" },
+      { "english": "I", "chinese": "我", "wordType": "other", "phonetic": "/aɪ/", "example": "I am a student.", "exampleChinese": "我是一名学生。" },
+      { "english": "you", "chinese": "你", "wordType": "other", "phonetic": "/juː/", "example": "You are my friend.", "exampleChinese": "你是我的朋友。" },
+      { "english": "name", "chinese": "名字", "wordType": "noun", "phonetic": "/neɪm/", "example": "My name is Lily.", "exampleChinese": "我的名字是莉莉。" },
+      { "english": "teacher", "chinese": "老师", "wordType": "person", "example": "This is my teacher.", "exampleChinese": "这是我的老师。" },
+      { "english": "student", "chinese": "学生", "wordType": "person", "example": "I am a student.", "exampleChinese": "我是一名学生。" },
+      { "english": "boy", "chinese": "男孩", "wordType": "person", "example": "This is a boy.", "exampleChinese": "这是一个男孩。" },
+      { "english": "girl", "chinese": "女孩", "wordType": "person", "example": "This is a girl.", "exampleChinese": "这是一个女孩。" },
+      { "english": "friend", "chinese": "朋友", "wordType": "person", "example": "You are my friend.", "exampleChinese": "你是我的朋友。" }
+    ],
+    "sentencePatterns": [
+      { "template": "Hello, my friend.", "chinese": "你好，我的朋友。", "examples": ["Hello, my friend."], "difficulty": 1 },
+      { "template": "My name is Lily.", "chinese": "我的名字是莉莉。", "examples": ["My name is Lily."], "difficulty": 1 },
+      { "template": "I am a student.", "chinese": "我是一名学生。", "examples": ["I am a student."], "difficulty": 1 }
+    ]
+  }]
+}
